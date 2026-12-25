@@ -1,0 +1,869 @@
+{
+  "schema_version": "rescuepulse-v5-unified-metrics-v1",
+  "project": "RescuePulse V5 Unified",
+  "competition": "Kaggle PetFinder.my - AI Fur Good ($50,000 USD)",
+  "license": "Apache-2.0",
+  "v3_edge_core": {
+    "model_footprint_bytes": 296099,
+    "model_footprint_kb": 289.16,
+    "model_footprint_within_350kb": true,
+    "feature_count": 147,
+    "official_profiles_audited": 28877,
+    "v3_pinned_verification_status": "PASS",
+    "v3_5fold_sgkf_metrics": {
+      "qwk": 0.40327,
+      "chronic_100d_roc_auc": 0.77949,
+      "mean_horizon_roc_auc": 0.72317,
+      "multiclass_brier": 0.69513,
+      "ece_chronic_isotonic": 0.00637
+    },
+    "v3_multimodal_distillation": {
+      "official_jpeg_vision_records_audited": 80,
+      "official_cloud_nl_records_audited": 75,
+      "canvas_dark_vs_cloud_vision_r": 0.8243,
+      "canvas_warm_vs_cloud_vision_r": 0.7305,
+      "sentiment_student_vs_cloud_nl_r": 0.5055,
+      "magnitude_student_vs_cloud_nl_r": 0.7307
+    },
+    "v3_knapsack_rm1000_50trials": {
+      "unrestricted_lift_pct": 435.22,
+      "fair_max2_shelter_lift_pct": 431.73
+    },
+    "py_vs_js_parity": {
+      "demo_cohort_verified": 120,
+      "heldout_test_csv_rows_verified": 600,
+      "heldout_600_test_max_abs_diff": 1.4210854715202004e-14,
+      "live_demo_cohort_max_abs_diff": 1.4210854715202004e-14,
+      "node_v8_executed": true,
+      "within_1e12_gate": true,
+      "class_mismatches": 0,
+      "canvas_rgba_dhash_parity_ok": true,
+      "trilingual_svg_qr_parity_ok": true
+    },
+    "antifraud_4layer_25cases": {
+      "total_cases": 25,
+      "passed_expectations": 25,
+      "node_v8_parity_checked": true,
+      "py_vs_js_mismatches": 0,
+      "all_25_matched": true
+    }
+  },
+  "causal_14993": {
+    "schema_version": "rescuepulse-v5-causal-14993-v1",
+    "dataset_provenance": {
+      "official_train_rows": 14993,
+      "official_test_rows": 3972,
+      "official_train_csv_sha256": "589f0edc5cac690b64e123528025f7a5a571ffa096f620260187917b1c7c6e2b",
+      "unique_train_rescuers": 5595,
+      "unique_test_rescuers": 1518,
+      "train_test_rescuer_overlap": 0,
+      "sgkf_5fold_rescuer_overlaps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sgkf_zero_leakage_verified": true,
+      "oof_chronic_aux_pava_roc_auc": 0.73177
+    },
+    "simpson_paradox_aipw": {
+      "treatment_definition": "Vaccinated == 1 AND Dewormed == 1 AND PhotoAmt >= 3",
+      "outcome_definition": "Timely Adoption (AdoptionSpeed < 4, i.e., adopted within 100 days)",
+      "n_total": 14993,
+      "n_treated": 3428,
+      "n_control": 11565,
+      "naive_treated_timely_rate": 0.70187,
+      "naive_control_timely_rate": 0.72546,
+      "naive_unadjusted_diff": -0.0236,
+      "puppy_0_3m_stratified_diff": 0.03255,
+      "adult_ge4m_stratified_diff": 0.02349,
+      "simpson_paradox_reversal_verified": true,
+      "aipw_ate": 0.04979,
+      "aipw_se": 0.00892,
+      "aipw_ci95_low": 0.0323,
+      "aipw_ci95_high": 0.06727,
+      "aipw_z_stat": 5.58,
+      "aipw_p_value": 2.403845202707729e-08,
+      "n_rescuer_clusters": 5595,
+      "aipw_se_clustered": 0.01282,
+      "aipw_ci95_clustered_low": 0.02465,
+      "aipw_ci95_clustered_high": 0.07492,
+      "aipw_z_clustered": 3.883,
+      "aipw_p_clustered": 0.00010335431691357756,
+      "hajek_ipw_ate": 0.04301,
+      "outcome_regression_ate": 0.04049,
+      "max_smd_before_ipw": 0.6863,
+      "max_smd_after_ipw": 0.056,
+      "smd_reduction_pct": 91.84,
+      "smd_before_ipw": {
+        "log_age_m": 0.4875,
+        "is_puppy_0_3m": 0.5046,
+        "is_adult_12m": 0.3109,
+        "is_dog": 0.2354,
+        "is_mixed_breed": 0.0285,
+        "unsterilized_flag": 0.6863,
+        "health_deficit": 0.101,
+        "log_quantity": 0.2518,
+        "has_fee": 0.167,
+        "log_fee_myr": 0.2127,
+        "has_real_name": 0.3244,
+        "shelter_log_intake": 0.1963,
+        "shelter_unster_frac": 0.6008
+      },
+      "smd_after_ipw": {
+        "log_age_m": 0.056,
+        "is_puppy_0_3m": 0.0435,
+        "is_adult_12m": 0.0262,
+        "is_dog": 0.0323,
+        "is_mixed_breed": 0.003,
+        "unsterilized_flag": 0.016,
+        "health_deficit": 0.0028,
+        "log_quantity": 0.0468,
+        "has_fee": 0.0152,
+        "log_fee_myr": 0.0161,
+        "has_real_name": 0.0384,
+        "shelter_log_intake": 0.0295,
+        "shelter_unster_frac": 0.0332
+      }
+    },
+    "cate_qini_uplift_targeting": {
+      "evaluation_method": "Unbiased cross-fitted observed Doubly-Robust AIPW pseudo-outcome (psi_i) accumulation across 5-fold RescuerID-disjoint SGKF (zero tautology, zero uplift floor)",
+      "unbiased_observed_dr_qini_policies": {
+        "RiskWeighted_CATE_v5": {
+          "top_10pct_dr_psi": 172.66,
+          "top_30pct_dr_psi": 361.571,
+          "top_50pct_dr_psi": 388.898,
+          "total_100pct_dr_psi": 746.442,
+          "auuc_dr_psi": 434.504,
+          "qini_excess_over_random_dr_psi": 61.284,
+          "decile_cumulative_dr_psi": [
+            172.66,
+            297.872,
+            361.571,
+            307.77,
+            388.898,
+            500.932,
+            586.956,
+            651.719,
+            703.445,
+            746.442
+          ]
+        },
+        "Chronic_risk_first_oof": {
+          "top_10pct_dr_psi": 118.077,
+          "top_30pct_dr_psi": 369.304,
+          "top_50pct_dr_psi": 511.513,
+          "total_100pct_dr_psi": 746.442,
+          "auuc_dr_psi": 458.699,
+          "qini_excess_over_random_dr_psi": 85.478,
+          "decile_cumulative_dr_psi": [
+            118.077,
+            333.207,
+            369.304,
+            461.353,
+            511.513,
+            494.823,
+            586.665,
+            646.258,
+            692.565,
+            746.442
+          ]
+        },
+        "CATE_linear_oof": {
+          "top_10pct_dr_psi": 111.309,
+          "top_30pct_dr_psi": 244.683,
+          "top_50pct_dr_psi": 434.519,
+          "total_100pct_dr_psi": 746.442,
+          "auuc_dr_psi": 424.115,
+          "qini_excess_over_random_dr_psi": 50.894,
+          "decile_cumulative_dr_psi": [
+            111.309,
+            197.041,
+            244.683,
+            348.782,
+            434.519,
+            475.745,
+            614.759,
+            685.382,
+            755.708,
+            746.442
+          ]
+        },
+        "Uniform_random": {
+          "top_10pct_dr_psi": 82.959,
+          "top_30pct_dr_psi": 277.723,
+          "top_50pct_dr_psi": 376.644,
+          "total_100pct_dr_psi": 746.442,
+          "auuc_dr_psi": 387.566,
+          "qini_excess_over_random_dr_psi": 14.345,
+          "decile_cumulative_dr_psi": [
+            82.959,
+            190.922,
+            277.723,
+            315.142,
+            376.644,
+            471.934,
+            506.684,
+            633.788,
+            646.641,
+            746.442
+          ]
+        },
+        "Popularity_youth_first": {
+          "top_10pct_dr_psi": 2.931,
+          "top_30pct_dr_psi": 178.112,
+          "top_50pct_dr_psi": 229.724,
+          "total_100pct_dr_psi": 746.442,
+          "auuc_dr_psi": 333.055,
+          "qini_excess_over_random_dr_psi": -40.166,
+          "decile_cumulative_dr_psi": [
+            2.931,
+            105.899,
+            178.112,
+            262.378,
+            229.724,
+            430.179,
+            532.708,
+            570.512,
+            644.882,
+            746.442
+          ]
+        }
+      },
+      "v5_vs_popularity_top30_dr_lift_pct": 103.0,
+      "v5_vs_random_top30_dr_lift_pct": 30.19,
+      "v5_vs_popularity_qini_dr_gain": 101.45,
+      "chronic_vs_popularity_qini_dr_gain": 125.644,
+      "expected_cate_policy_projection_knapsack": {
+        "evaluation_type": "model_projected_policy_simulation",
+        "disclosure": "Exact 0/1 Fair-Shelter DP knapsack budget projections using positive CATE estimates (max(0, cate_i)); reported separately from the unbiased observed Doubly-Robust psi_i Qini/AUUC evaluation above.",
+        "tiers": {
+          "RM_500": {
+            "v5_fair_knapsack_max2_shelter": {
+              "budget_myr": 500,
+              "spent_myr": 500,
+              "utilization_pct": 100.0,
+              "funded_rescues": 22,
+              "unique_shelters": 21,
+              "unique_states": 7,
+              "expected_incremental_adoptions": 1.9679,
+              "expected_kennel_days_saved": 182.11
+            },
+            "popularity_first_baseline": {
+              "budget_myr": 500,
+              "spent_myr": 500,
+              "funded_rescues": 8,
+              "unique_shelters": 7,
+              "expected_incremental_adoptions": 0.0491,
+              "expected_kennel_days_saved": 3.82
+            },
+            "projected_adoption_lift_vs_popularity_pct": 3907.94
+          },
+          "RM_1000": {
+            "v5_fair_knapsack_max2_shelter": {
+              "budget_myr": 1000,
+              "spent_myr": 1000,
+              "utilization_pct": 100.0,
+              "funded_rescues": 35,
+              "unique_shelters": 34,
+              "unique_states": 8,
+              "expected_incremental_adoptions": 3.2318,
+              "expected_kennel_days_saved": 300.27
+            },
+            "popularity_first_baseline": {
+              "budget_myr": 1000,
+              "spent_myr": 990,
+              "funded_rescues": 13,
+              "unique_shelters": 12,
+              "expected_incremental_adoptions": 0.2288,
+              "expected_kennel_days_saved": 17.93
+            },
+            "projected_adoption_lift_vs_popularity_pct": 1312.5
+          },
+          "RM_2500": {
+            "v5_fair_knapsack_max2_shelter": {
+              "budget_myr": 2500,
+              "spent_myr": 2500,
+              "utilization_pct": 100.0,
+              "funded_rescues": 73,
+              "unique_shelters": 71,
+              "unique_states": 9,
+              "expected_incremental_adoptions": 6.6026,
+              "expected_kennel_days_saved": 614.18
+            },
+            "popularity_first_baseline": {
+              "budget_myr": 2500,
+              "spent_myr": 2490,
+              "funded_rescues": 35,
+              "unique_shelters": 28,
+              "expected_incremental_adoptions": 0.5259,
+              "expected_kennel_days_saved": 40.79
+            },
+            "projected_adoption_lift_vs_popularity_pct": 1155.49
+          },
+          "RM_5000": {
+            "v5_fair_knapsack_max2_shelter": {
+              "budget_myr": 5000,
+              "spent_myr": 5000,
+              "utilization_pct": 100.0,
+              "funded_rescues": 123,
+              "unique_shelters": 120,
+              "unique_states": 10,
+              "expected_incremental_adoptions": 11.481,
+              "expected_kennel_days_saved": 1062.12
+            },
+            "popularity_first_baseline": {
+              "budget_myr": 5000,
+              "spent_myr": 4990,
+              "funded_rescues": 71,
+              "unique_shelters": 56,
+              "expected_incremental_adoptions": 0.9102,
+              "expected_kennel_days_saved": 69.95
+            },
+            "projected_adoption_lift_vs_popularity_pct": 1161.37
+          }
+        }
+      }
+    },
+    "malaysia_14_state_geographic_equity": {
+      "populated_states_count": 14,
+      "klang_valley_summary": {
+        "states": [
+          "Selangor",
+          "Kuala Lumpur"
+        ],
+        "rescues_count": 12559,
+        "share_pct": 83.77,
+        "empirical_chronic_100d_rate": 0.2663,
+        "oof_predicted_chronic_rate": 0.2749,
+        "mean_cate_uplift": 0.0397
+      },
+      "non_klang_valley_summary": {
+        "states_count": 12,
+        "rescues_count": 2434,
+        "share_pct": 16.23,
+        "empirical_chronic_100d_rate": 0.3505,
+        "oof_predicted_chronic_rate": 0.3014,
+        "mean_cate_uplift": 0.0447
+      },
+      "max_abs_calibration_gap_major_states_ge100": 0.2342,
+      "per_state_audit": [
+        {
+          "state_name": "Selangor",
+          "region_group": "Klang Valley",
+          "rescues_count": 8714,
+          "share_of_dataset_pct": 58.12,
+          "unique_shelters": 3016,
+          "empirical_chronic_100d_rate": 0.247,
+          "oof_predicted_chronic_rate": 0.2668,
+          "calibration_gap": 0.0199,
+          "unsterilized_rate": 0.794,
+          "low_photo_lt3_rate": 0.3751,
+          "zero_photo_rate": 0.022,
+          "mean_cate_uplift": 0.0376
+        },
+        {
+          "state_name": "Kuala Lumpur",
+          "region_group": "Klang Valley",
+          "rescues_count": 3845,
+          "share_of_dataset_pct": 25.65,
+          "unique_shelters": 1653,
+          "empirical_chronic_100d_rate": 0.31,
+          "oof_predicted_chronic_rate": 0.2933,
+          "calibration_gap": -0.0167,
+          "unsterilized_rate": 0.7805,
+          "low_photo_lt3_rate": 0.3945,
+          "zero_photo_rate": 0.0247,
+          "mean_cate_uplift": 0.0444
+        },
+        {
+          "state_name": "Pulau Pinang",
+          "region_group": "Non-Klang Valley",
+          "rescues_count": 843,
+          "share_of_dataset_pct": 5.62,
+          "unique_shelters": 234,
+          "empirical_chronic_100d_rate": 0.3559,
+          "oof_predicted_chronic_rate": 0.2593,
+          "calibration_gap": -0.0966,
+          "unsterilized_rate": 0.8493,
+          "low_photo_lt3_rate": 0.5255,
+          "zero_photo_rate": 0.0119,
+          "mean_cate_uplift": 0.033
+        },
+        {
+          "state_name": "Johor",
+          "region_group": "Non-Klang Valley",
+          "rescues_count": 507,
+          "share_of_dataset_pct": 3.38,
+          "unique_shelters": 237,
+          "empirical_chronic_100d_rate": 0.2604,
+          "oof_predicted_chronic_rate": 0.3368,
+          "calibration_gap": 0.0765,
+          "unsterilized_rate": 0.7653,
+          "low_photo_lt3_rate": 0.4576,
+          "zero_photo_rate": 0.0434,
+          "mean_cate_uplift": 0.0538
+        },
+        {
+          "state_name": "Perak",
+          "region_group": "Non-Klang Valley",
+          "rescues_count": 420,
+          "share_of_dataset_pct": 2.8,
+          "unique_shelters": 174,
+          "empirical_chronic_100d_rate": 0.3357,
+          "oof_predicted_chronic_rate": 0.3271,
+          "calibration_gap": -0.0086,
+          "unsterilized_rate": 0.7262,
+          "low_photo_lt3_rate": 0.4071,
+          "zero_photo_rate": 0.019,
+          "mean_cate_uplift": 0.046
+        },
+        {
+          "state_name": "Negeri Sembilan",
+          "region_group": "Non-Klang Valley",
+          "rescues_count": 253,
+          "share_of_dataset_pct": 1.69,
+          "unique_shelters": 101,
+          "empirical_chronic_100d_rate": 0.4269,
+          "oof_predicted_chronic_rate": 0.3127,
+          "calibration_gap": -0.1142,
+          "unsterilized_rate": 0.8103,
+          "low_photo_lt3_rate": 0.3676,
+          "zero_photo_rate": 0.0158,
+          "mean_cate_uplift": 0.0484
+        },
+        {
+          "state_name": "Melaka",
+          "region_group": "Non-Klang Valley",
+          "rescues_count": 137,
+          "share_of_dataset_pct": 0.91,
+          "unique_shelters": 66,
+          "empirical_chronic_100d_rate": 0.5839,
+          "oof_predicted_chronic_rate": 0.3497,
+          "calibration_gap": -0.2342,
+          "unsterilized_rate": 0.8467,
+          "low_photo_lt3_rate": 0.5912,
+          "zero_photo_rate": 0.0219,
+          "mean_cate_uplift": 0.0613
+        },
+        {
+          "state_name": "Kedah",
+          "region_group": "Non-Klang Valley",
+          "rescues_count": 110,
+          "share_of_dataset_pct": 0.73,
+          "unique_shelters": 37,
+          "empirical_chronic_100d_rate": 0.3273,
+          "oof_predicted_chronic_rate": 0.2836,
+          "calibration_gap": -0.0436,
+          "unsterilized_rate": 0.8909,
+          "low_photo_lt3_rate": 0.5091,
+          "zero_photo_rate": 0.0273,
+          "mean_cate_uplift": 0.0461
+        },
+        {
+          "state_name": "Pahang",
+          "region_group": "Non-Klang Valley",
+          "rescues_count": 85,
+          "share_of_dataset_pct": 0.57,
+          "unique_shelters": 28,
+          "empirical_chronic_100d_rate": 0.2706,
+          "oof_predicted_chronic_rate": 0.253,
+          "calibration_gap": -0.0176,
+          "unsterilized_rate": 0.9059,
+          "low_photo_lt3_rate": 0.2471,
+          "zero_photo_rate": 0.0235,
+          "mean_cate_uplift": 0.0425
+        },
+        {
+          "state_name": "Terengganu",
+          "region_group": "Non-Klang Valley",
+          "rescues_count": 26,
+          "share_of_dataset_pct": 0.17,
+          "unique_shelters": 10,
+          "empirical_chronic_100d_rate": 0.3462,
+          "oof_predicted_chronic_rate": 0.3241,
+          "calibration_gap": -0.022,
+          "unsterilized_rate": 0.8846,
+          "low_photo_lt3_rate": 0.6923,
+          "zero_photo_rate": 0.0385,
+          "mean_cate_uplift": 0.0438
+        },
+        {
+          "state_name": "Sabah",
+          "region_group": "Non-Klang Valley",
+          "rescues_count": 22,
+          "share_of_dataset_pct": 0.15,
+          "unique_shelters": 15,
+          "empirical_chronic_100d_rate": 0.3636,
+          "oof_predicted_chronic_rate": 0.3228,
+          "calibration_gap": -0.0408,
+          "unsterilized_rate": 0.8182,
+          "low_photo_lt3_rate": 0.8182,
+          "zero_photo_rate": 0.0,
+          "mean_cate_uplift": 0.0636
+        },
+        {
+          "state_name": "Kelantan",
+          "region_group": "Non-Klang Valley",
+          "rescues_count": 15,
+          "share_of_dataset_pct": 0.1,
+          "unique_shelters": 10,
+          "empirical_chronic_100d_rate": 0.4,
+          "oof_predicted_chronic_rate": 0.3633,
+          "calibration_gap": -0.0367,
+          "unsterilized_rate": 0.8667,
+          "low_photo_lt3_rate": 0.5333,
+          "zero_photo_rate": 0.0667,
+          "mean_cate_uplift": 0.0879
+        },
+        {
+          "state_name": "Sarawak",
+          "region_group": "Non-Klang Valley",
+          "rescues_count": 13,
+          "share_of_dataset_pct": 0.09,
+          "unique_shelters": 12,
+          "empirical_chronic_100d_rate": 0.6923,
+          "oof_predicted_chronic_rate": 0.3676,
+          "calibration_gap": -0.3247,
+          "unsterilized_rate": 0.8462,
+          "low_photo_lt3_rate": 0.3846,
+          "zero_photo_rate": 0.0,
+          "mean_cate_uplift": 0.078
+        },
+        {
+          "state_name": "Labuan",
+          "region_group": "Non-Klang Valley",
+          "rescues_count": 3,
+          "share_of_dataset_pct": 0.02,
+          "unique_shelters": 2,
+          "empirical_chronic_100d_rate": 0.3333,
+          "oof_predicted_chronic_rate": 0.4941,
+          "calibration_gap": 0.1608,
+          "unsterilized_rate": 0.6667,
+          "low_photo_lt3_rate": 0.6667,
+          "zero_photo_rate": 0.0,
+          "mean_cate_uplift": 0.0893
+        }
+      ]
+    },
+    "parametric_donor_retention_sensitivity": {
+      "model_family": "Shifted Beta-Geometric Discrete-Time Hazard (Parametric Sensitivity Band)",
+      "is_empirical_cohort_measurement": false,
+      "disclosure": "Parametric scenario band (Conservative / Base / Optimistic) illustrating sensitivity to donor churn hazards h(m) = h0 / (1 + theta*(m-1)). Because the public PetFinder.my dataset contains adoption profiles rather than longitudinal donor payment logs, these curves are scenario projections -- not measured empirical retention lift -- and require prospective 12-month shelter cohort tracking for empirical calibration.",
+      "months": 12,
+      "scenarios": {
+        "conservative": {
+          "label": "Conservative Sensitivity Band (Slow Adoption of Receipts)",
+          "regimes": {
+            "R0_unverified_cash": {
+              "h0_assumed": 0.24,
+              "theta_assumed": 0.18,
+              "net_payment_rail_fraction": 0.971,
+              "csr_match_ratio": 0.0,
+              "survival_curve_m1_to_m12": [
+                0.76,
+                0.605424,
+                0.498584,
+                0.420883,
+                0.362155,
+                0.316409,
+                0.2799,
+                0.250176,
+                0.225569,
+                0.204906,
+                0.187343,
+                0.172255
+              ],
+              "m12_retention_pct": 17.23,
+              "expected_active_donor_months_12m": 5.1113,
+              "net_clinical_rm_per_donor_month_unit": 4.9631
+            },
+            "R1_popularity_1x": {
+              "h0_assumed": 0.205,
+              "theta_assumed": 0.195,
+              "net_payment_rail_fraction": 0.971,
+              "csr_match_ratio": 1.0,
+              "survival_curve_m1_to_m12": [
+                0.795,
+                0.658619,
+                0.561485,
+                0.488864,
+                0.432562,
+                0.387663,
+                0.351041,
+                0.320612,
+                0.294938,
+                0.272992,
+                0.254021,
+                0.237463
+              ],
+              "m12_retention_pct": 23.75,
+              "expected_active_donor_months_12m": 5.8178,
+              "net_clinical_rm_per_donor_month_unit": 5.6491
+            },
+            "R2_v3_static_dp": {
+              "h0_assumed": 0.175,
+              "theta_assumed": 0.21,
+              "net_payment_rail_fraction": 0.985,
+              "csr_match_ratio": 1.0,
+              "survival_curve_m1_to_m12": [
+                0.825,
+                0.705682,
+                0.618714,
+                0.552288,
+                0.49976,
+                0.457098,
+                0.421703,
+                0.391825,
+                0.36624,
+                0.344063,
+                0.32464,
+                0.307476
+              ],
+              "m12_retention_pct": 30.75,
+              "expected_active_donor_months_12m": 6.507,
+              "net_clinical_rm_per_donor_month_unit": 6.4094
+            },
+            "R3_v5_escrow_loop": {
+              "h0_assumed": 0.135,
+              "theta_assumed": 0.23,
+              "net_payment_rail_fraction": 0.985,
+              "csr_match_ratio": 1.0,
+              "survival_curve_m1_to_m12": [
+                0.865,
+                0.770061,
+                0.698857,
+                0.643031,
+                0.597818,
+                0.56028,
+                0.5285,
+                0.501164,
+                0.477341,
+                0.45635,
+                0.437681,
+                0.420943
+              ],
+              "m12_retention_pct": 42.09,
+              "expected_active_donor_months_12m": 7.5361,
+              "net_clinical_rm_per_donor_month_unit": 7.4231
+            }
+          },
+          "v5_vs_r0_m12_retention_pp": 24.86,
+          "v5_vs_v3_static_m12_retention_pp": 11.34,
+          "v5_vs_r0_donor_months_lift_pct": 47.44
+        },
+        "base": {
+          "label": "Base Sensitivity Band (Verified Vet-Escrow + Named Milestone Receipts)",
+          "regimes": {
+            "R0_unverified_cash": {
+              "h0_assumed": 0.24,
+              "theta_assumed": 0.18,
+              "net_payment_rail_fraction": 0.971,
+              "csr_match_ratio": 0.0,
+              "survival_curve_m1_to_m12": [
+                0.76,
+                0.605424,
+                0.498584,
+                0.420883,
+                0.362155,
+                0.316409,
+                0.2799,
+                0.250176,
+                0.225569,
+                0.204906,
+                0.187343,
+                0.172255
+              ],
+              "m12_retention_pct": 17.23,
+              "expected_active_donor_months_12m": 5.1113,
+              "net_clinical_rm_per_donor_month_unit": 4.9631
+            },
+            "R1_popularity_1x": {
+              "h0_assumed": 0.185,
+              "theta_assumed": 0.2,
+              "net_payment_rail_fraction": 0.971,
+              "csr_match_ratio": 1.0,
+              "survival_curve_m1_to_m12": [
+                0.815,
+                0.689354,
+                0.598261,
+                0.529087,
+                0.474709,
+                0.430798,
+                0.394572,
+                0.364157,
+                0.338246,
+                0.315897,
+                0.296417,
+                0.27928
+              ],
+              "m12_retention_pct": 27.93,
+              "expected_active_donor_months_12m": 6.2465,
+              "net_clinical_rm_per_donor_month_unit": 6.0654
+            },
+            "R2_v3_static_dp": {
+              "h0_assumed": 0.145,
+              "theta_assumed": 0.22,
+              "net_payment_rail_fraction": 0.985,
+              "csr_match_ratio": 1.0,
+              "survival_curve_m1_to_m12": [
+                0.855,
+                0.753381,
+                0.67752,
+                0.618339,
+                0.570648,
+                0.531246,
+                0.498043,
+                0.469612,
+                0.44494,
+                0.42329,
+                0.40411,
+                0.386976
+              ],
+              "m12_retention_pct": 38.7,
+              "expected_active_donor_months_12m": 7.2461,
+              "net_clinical_rm_per_donor_month_unit": 7.1374
+            },
+            "R3_v5_escrow_loop": {
+              "h0_assumed": 0.105,
+              "theta_assumed": 0.25,
+              "net_payment_rail_fraction": 0.985,
+              "csr_match_ratio": 1.0,
+              "survival_curve_m1_to_m12": [
+                0.895,
+                0.81982,
+                0.762433,
+                0.716687,
+                0.679061,
+                0.647371,
+                0.620182,
+                0.596502,
+                0.575624,
+                0.557027,
+                0.540316,
+                0.525188
+              ],
+              "m12_retention_pct": 52.52,
+              "expected_active_donor_months_12m": 8.41,
+              "net_clinical_rm_per_donor_month_unit": 8.2838
+            }
+          },
+          "v5_vs_r0_m12_retention_pp": 35.29,
+          "v5_vs_v3_static_m12_retention_pp": 13.82,
+          "v5_vs_r0_donor_months_lift_pct": 64.54
+        },
+        "optimistic": {
+          "label": "Optimistic Sensitivity Band (High Repeat Corporate/Community Engagement)",
+          "regimes": {
+            "R0_unverified_cash": {
+              "h0_assumed": 0.24,
+              "theta_assumed": 0.18,
+              "net_payment_rail_fraction": 0.971,
+              "csr_match_ratio": 0.0,
+              "survival_curve_m1_to_m12": [
+                0.76,
+                0.605424,
+                0.498584,
+                0.420883,
+                0.362155,
+                0.316409,
+                0.2799,
+                0.250176,
+                0.225569,
+                0.204906,
+                0.187343,
+                0.172255
+              ],
+              "m12_retention_pct": 17.23,
+              "expected_active_donor_months_12m": 5.1113,
+              "net_clinical_rm_per_donor_month_unit": 4.9631
+            },
+            "R1_popularity_1x": {
+              "h0_assumed": 0.175,
+              "theta_assumed": 0.21,
+              "net_payment_rail_fraction": 0.971,
+              "csr_match_ratio": 1.0,
+              "survival_curve_m1_to_m12": [
+                0.825,
+                0.705682,
+                0.618714,
+                0.552288,
+                0.49976,
+                0.457098,
+                0.421703,
+                0.391825,
+                0.36624,
+                0.344063,
+                0.32464,
+                0.307476
+              ],
+              "m12_retention_pct": 30.75,
+              "expected_active_donor_months_12m": 6.507,
+              "net_clinical_rm_per_donor_month_unit": 6.3183
+            },
+            "R2_v3_static_dp": {
+              "h0_assumed": 0.13,
+              "theta_assumed": 0.23,
+              "net_payment_rail_fraction": 0.985,
+              "csr_match_ratio": 1.0,
+              "survival_curve_m1_to_m12": [
+                0.87,
+                0.778049,
+                0.70877,
+                0.65425,
+                0.609952,
+                0.573071,
+                0.541769,
+                0.514784,
+                0.49122,
+                0.470419,
+                0.451887,
+                0.435246
+              ],
+              "m12_retention_pct": 43.52,
+              "expected_active_donor_months_12m": 7.6642,
+              "net_clinical_rm_per_donor_month_unit": 7.5492
+            },
+            "R3_v5_escrow_loop": {
+              "h0_assumed": 0.082,
+              "theta_assumed": 0.26,
+              "net_payment_rail_fraction": 0.985,
+              "csr_match_ratio": 1.0,
+              "survival_curve_m1_to_m12": [
+                0.918,
+                0.858257,
+                0.811956,
+                0.774552,
+                0.743418,
+                0.716913,
+                0.69395,
+                0.673771,
+                0.655833,
+                0.639732,
+                0.62516,
+                0.611879
+              ],
+              "m12_retention_pct": 61.19,
+              "expected_active_donor_months_12m": 9.1115,
+              "net_clinical_rm_per_donor_month_unit": 8.9748
+            }
+          },
+          "v5_vs_r0_m12_retention_pp": 43.96,
+          "v5_vs_v3_static_m12_retention_pp": 17.67,
+          "v5_vs_r0_donor_months_lift_pct": 78.26
+        }
+      },
+      "summary_band_v5_m12_retention_pct": {
+        "conservative": 42.09,
+        "base": 52.52,
+        "optimistic": 61.19
+      },
+      "summary_band_v5_vs_r0_donor_months_lift_pct": {
+        "conservative": 47.44,
+        "base": 64.54,
+        "optimistic": 78.26
+      }
+    }
+  }
+}

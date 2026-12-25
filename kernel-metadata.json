@@ -1,0 +1,17 @@
+{
+  "id": "duongynhi/rescuepulse-v5-unified-causal-edge-fundraising",
+  "title": "RescuePulse V5 Unified: 147f Edge Survival ML & 14,993-Row Causal Fundraising",
+  "code_file": "rescuepulse_v5_offline_notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [
+    "petfinder-ai-fur-good"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}
